@@ -71,9 +71,9 @@ Nenhuma resposta será presumida. A teoria sugere a hipótese de que existe c\* 
 
 | ID | Experimento | Varredura | Réplicas |
 |---|---|---|---|
-| E1 | Captura uniforme (P1) | c de 0 a 0,5, em passos de 0,02 | 20 sementes por ponto |
-| E1s | Sensibilidade de c\* | p ∈ {0,3; 0,6} × τ ∈ {1; 3} | 20 sementes |
-| E2 | Uniforme × faixa com o mesmo E (P2) | E em ~6 níveis × B ∈ {5, 10, 20} | 20 sementes por combinação |
+| E1 | Captura uniforme (P1) | c de 0 a 1, em passos de 0,025 (ajustado na SPEC §11) | 20 sementes por ponto |
+| E1s | Sensibilidade de c\* | p ∈ {0,3; 0,6} × τ ∈ {1; 3}, dentro de E1 | 20 sementes |
+| E2 | Uniforme × faixa com o mesmo E (P2) | E de 10 a 800 × B ∈ {5, 20, 80}, mais a ocupação final (ajustado na SPEC §11) | 20 sementes por combinação |
 
 **Medidas.**
 - Posição da frente: a coluna mais distante com célula ocupada. A velocidade é a inclinação dessa posição na fase de regime.
@@ -134,10 +134,10 @@ Fonte: o comunicado de 2026.2 e o cabeçalho da planilha.
 
 | # | Entrega | Critério de pronto |
 |---|---|---|
-| 1 | Artigo científico no modelo *Scientific Reports* | De 2 a 6 páginas. Título com até 20 palavras, sem trocadilho. Resumo de até 200 palavras, sem referências nem subtítulos. Seções Introdução, Resultados (com subtítulos), Discussão, Métodos, Referências no estilo Nature, Disponibilidade de dados e código, Contribuições e Conflito de interesses. No máximo 4 figuras ou tabelas, sem notas de rodapé |
+| 1 | Artigo científico no modelo *Scientific Reports* | Em português, em Word (.docx) com a formatação de `Artigo - RecPat.docx`, e também em PDF. De 2 a 6 páginas. Título com até 20 palavras, sem trocadilho. Resumo de até 200 palavras, sem referências nem subtítulos. Seções Introdução, Resultados (com subtítulos), Discussão, Métodos, Referências no estilo Nature, Disponibilidade de dados e código, Contribuições e Conflito de interesses. No máximo 4 figuras ou tabelas, sem notas de rodapé |
 | 2 | Explicar a relevância e a utilidade do código | Feito na Introdução e na Discussão, seguindo a seção 2 deste PRD |
 | 3 | Código-fonte no GitHub | Repositório público, ou privado com acesso para o usuário `joabr`. O README explica a instalação e os três comandos (verificar, rodar e gerar figuras). Um clone limpo reproduz as figuras |
-| 4 | Texto dos prompts de IA no GitHub | `PROMPTS.md` com os prompts usados, em ordem. O uso de IA também é declarado em Métodos, como exige a política da *Scientific Reports* |
+| 4 | Texto dos prompts de IA no GitHub | `PROMPTS.md` na raiz do repositório, com os prompts de Pedro em ordem. O artigo e o código não mencionam IA (decisão 5) |
 | 5 | Link do GitHub no texto do artigo | O link aparece em Disponibilidade de dados e código |
 | 6 | Link na planilha da turma | Pedro preenche a planilha |
 | 7 | Prazo | Tudo publicado até 28/12/2026, às 23:59:59 |
@@ -162,9 +162,9 @@ Fonte: o comunicado de 2026.2 e o cabeçalho da planilha.
 | Célula binária sem densidade | Não representa o retorno decrescente em densidade baixa [C11] nem a recolonização parcial | Declarar como limitação. A recolonização pelos vizinhos, o mecanismo central [C5], está no modelo |
 | Sem dispersão longa nem refúgio profundo | O modelo tende a subestimar a velocidade [D8] e a superestimar a eficácia da captura [C7, C11] | Declarar como limitação. O resultado é um limite otimista para a captura |
 | c\* em grade finita | O efeito de tamanho desloca o limiar | Usar L longo, relatar c\* com intervalo e não comparar o valor com o limiar teórico da rede infinita, apenas a sua existência [D4] |
-| Formato e páginas | Passar de 6 páginas ou fugir do modelo pedido | Usar o modelo de LaTeX da Springer Nature e conferir a contagem de páginas antes de publicar |
+| Formato e páginas | Passar de 6 páginas ou fugir do modelo pedido | Gerar o .docx com a formatação do RecPat e a estrutura da *Scientific Reports* (SPEC §9) e conferir as páginas no PDF antes de publicar |
 | Prazo (23 dias) e período de festas | Atraso | Ver o cronograma na seção 10. O código é pequeno de propósito |
-| Uso de IA mal documentado | Descumprir o pedido do professor | Manter `PROMPTS.md` atualizado a cada etapa |
+| Prompts desatualizados | Descumprir o pedido do professor | Manter `PROMPTS.md` atualizado a cada etapa |
 
 ## 10. Cronograma proposto
 
@@ -178,9 +178,10 @@ Fonte: o comunicado de 2026.2 e o cabeçalho da planilha.
 | 26/12 | Repositório público no GitHub e link no artigo; planilha preenchida |
 | 28/12 | Prazo final, com dois dias de folga |
 
-## 11. Decisões para aprovar
+## 11. Decisões (aprovadas em 05/12/2026)
 
-1. **Idioma do artigo:** português (recomendado, por ser a língua da turma e do professor) ou inglês (o idioma da revista).
-2. **Ferramenta do artigo:** o modelo de LaTeX da Springer Nature no Overleaf (recomendado, porque gera PDF no formato pedido e não precisa de LaTeX local, que não está instalado nesta máquina) ou Word.
+1. **Idioma do artigo:** português.
+2. **Ferramenta do artigo:** Word (.docx) com a formatação visual de `Artigo - RecPat.docx`, e também em PDF.
 3. **Parâmetros padrão** (L = 200, W = 10, x_R = 150, p = 0,3, τ = 3, T = 1.000 passos): podem ser ajustados depois de um teste rápido, mantendo as perguntas.
-4. **Nome e visibilidade do repositório no GitHub:** sugestão `urfpe-celular-automata`, o mesmo nome da pasta, público.
+4. **Repositório no GitHub:** `urfpe-celular-automata`, público, na conta de Pedro, publicado só quando Pedro mandar.
+5. **IA:** `PROMPTS.md` com os prompts de Pedro, sem nenhuma menção a IA no artigo nem no código.
