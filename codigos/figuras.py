@@ -30,6 +30,10 @@ PALETA = {
     "faixa": "#1B7F79",
 }
 MARCADORES = "os^D"
+INSTANTES_F1 = (300, 600)
+# Figuras com 8 polegadas de largura: impressas com 15 cm, as letras ficam com ~8 pt.
+plt.rcParams.update({"font.size": 12, "axes.labelsize": 12, "xtick.labelsize": 11,
+                     "ytick.labelsize": 11, "legend.fontsize": 11, "axes.titlesize": 12})
 
 
 def ler(caminho: Path) -> dict[str, np.ndarray]:
@@ -49,40 +53,35 @@ def rotulos(e0: dict) -> dict[str, str]:
 
 
 def figura_instantaneos(info: dict, entrada: Path, saida: Path) -> None:
-    """F1: classes das três estratégias em cada instante de E0."""
+    """F1: classes das três estratégias de E0 em dois instantes."""
     L, W, xr = (info["parametros"][k] for k in ("L", "W", "x_recife"))
     B = info["e0"]["B"]
     fotos = np.load(entrada / "e0_instantaneos.npz")
-    instantes = sorted({int(k.rsplit("_t", 1)[1]) for k in fotos.files})
     mapa = ListedColormap([PALETA[k] for k in ("livre", "jovem", "adulto", "faixa_fundo")])
-    fig, eixos = plt.subplots(len(instantes), 3, figsize=(12, 1 + 0.75 * len(instantes)),
-                              squeeze=False)
-    for j, (nome, titulo) in enumerate(rotulos(info["e0"]).items()):
-        for i, t in enumerate(instantes):
+    fig, eixos = plt.subplots(3, len(INSTANTES_F1), figsize=(8, 4.3), sharex=True)
+    for i, (nome, rotulo) in enumerate(rotulos(info["e0"]).items()):
+        for j, t in enumerate(INSTANTES_F1):
             ax, img = eixos[i, j], fotos[f"{nome}_t{t}"].copy()
             if nome == "faixa":
                 faixa = img[:, xr - B:xr]
                 faixa[faixa == 0] = 3
-                ax.add_patch(Rectangle((xr - B - 0.5, -0.5), B, W, fill=False, ls="--",
+                ax.add_patch(Rectangle((xr - B - 0.5, -0.5), B, W, fill=False, ls="--", lw=1.5,
                                        ec=PALETA["faixa_contorno"]))
             ax.imshow(img, cmap=mapa, vmin=0, vmax=3, aspect="auto", interpolation="nearest")
-            ax.axvline(xr - 0.5, color=PALETA["recife"], lw=1.5)
+            ax.axvline(xr - 0.5, color=PALETA["recife"], lw=2)
             ax.set_yticks([])
             ax.set_xticks([0, 50, 100, 150, L - 1])
-            ax.tick_params(labelsize=7)
-            if i == 0:
-                ax.set_title(titulo, fontsize=10)
-            if j == 0:
-                ax.set_ylabel(f"t = {t}", fontsize=9)
-        eixos[-1, j].set_xlabel("coluna x (costa)", fontsize=8)
+            ax.set_title(f"{rotulo}, t = {t}", loc="left")
+    for ax in eixos[-1]:
+        ax.set_xlabel("coluna x (costa)")
     legenda = [Patch(color=PALETA["livre"], label="Recife livre"),
                Patch(color=PALETA["jovem"], label="Jovem"),
                Patch(color=PALETA["adulto"], label="Adulto"),
                Patch(fc=PALETA["faixa_fundo"], ec=PALETA["faixa_contorno"], ls="--",
                      label="Faixa de contenção"),
-               plt.Line2D([], [], color=PALETA["recife"], lw=1.5, label=f"Recife (x = {xr})")]
-    fig.legend(handles=legenda, loc="lower center", ncol=5, fontsize=8, frameon=False)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+               plt.Line2D([], [], color=PALETA["recife"], lw=2, label=f"Recife (x = {xr})")]
+    fig.legend(handles=legenda, loc="lower center", ncol=3, frameon=False)
+    fig.tight_layout(rect=(0, 0.12, 1, 1))
     fig.savefig(saida / "F1_instantaneos.png", dpi=300)
     plt.close(fig)
 
@@ -90,26 +89,25 @@ def figura_instantaneos(info: dict, entrada: Path, saida: Path) -> None:
 def figura_captura_uniforme(info: dict, entrada: Path, saida: Path) -> None:
     """F2: velocidade da frente e fração de réplicas contidas em função de c."""
     res, est = ler(entrada / "e1_resumo.csv"), ler(entrada / "e1_c_estrela.csv")
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4), sharex=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.2), sharex=True)
     for k, (p, tau) in enumerate(info["combinacoes"]):
         sel = (num(res["p"]) == p) & (num(res["tau"]) == tau)
         c = num(res["c"])[sel]
         cor, rot = plt.get_cmap("viridis")(0.85 * k / 3), f"p = {p:g}, τ = {tau}".replace(".", ",")
-        estilo = dict(color=cor, marker=MARCADORES[k], ms=4, lw=1, label=rot)
+        estilo = dict(color=cor, marker=MARCADORES[k], ms=5, lw=1.2, label=rot)
         ax1.errorbar(c, num(res["vel_media"])[sel], yerr=num(res["vel_dp"])[sel], capsize=2,
                      **estilo)
         ax2.plot(c, num(res["frac_contida"])[sel], **estilo)
         c_est = num(est["c_estrela"])[k]
         if not np.isnan(c_est):
             ax2.axvline(c_est, color=cor, ls=":", lw=1)
-            ax2.plot(c_est, 0.5, marker="*", color=cor, ms=11, mec="k", mew=0.5)
+            ax2.plot(c_est, 0.5, marker="*", color=cor, ms=13, mec="k", mew=0.5)
     ax2.axhline(0.5, color="0.5", lw=0.8, ls="--")
-    ax1.set_ylabel("velocidade média (colunas/passo)")
+    ax1.set_ylabel("velocidade média\n(colunas/passo)")
     ax2.set_ylabel("fração de réplicas contidas")
     for ax in (ax1, ax2):
-        ax.set_xlabel("probabilidade de captura por célula, c")
-    ax1.legend(fontsize=8)
-    fig.suptitle("Captura uniforme: velocidade e contenção (★ = c*)", fontsize=10)
+        ax.set_xlabel("captura por célula, c")
+    ax1.legend(fontsize=10, loc="center right")
     fig.tight_layout()
     fig.savefig(saida / "F2_captura_uniforme.png", dpi=300)
     plt.close(fig)
@@ -122,7 +120,7 @@ def figura_estrategias(info: dict, entrada: Path, saida: Path) -> None:
     series = [("uniforme", 0, "Uniforme", PALETA["uniforme"], "-")]
     series += [("faixa", B, f"Faixa B = {B}", PALETA["faixa"], ls)
                for B, ls in zip(info["larguras_b"], (":", "-", "--"))]
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8, 3.2))
     for k, (nome, B, rot, cor, ls) in enumerate(series):
         sel = base & (res["estrategia"] == nome) & (num(res["B"]) == B)
         E = num(res["E"])[sel]
@@ -130,17 +128,16 @@ def figura_estrategias(info: dict, entrada: Path, saida: Path) -> None:
         ax1.plot(E, num(res["prob_protecao"])[sel], **estilo)
         ax2.errorbar(E, num(res["ocupacao_final_media"])[sel],
                      yerr=num(res["ocupacao_final_dp"])[sel], capsize=2, **estilo)
-    valores = sorted(set(num(res["E"])[base]))
     for ax in (ax1, ax2):
         ax.set_xscale("log")
-        ax.set_xticks(valores, [f"{e:g}" for e in valores], rotation=45)
+        ax.set_xticks([10, 25, 50, 100, 200, 400, 800, 1600],
+                      ["10", "25", "50", "100", "200", "400", "800", "1600"], rotation=45)
         ax.minorticks_off()
-        ax.set_xlabel("esforço E (células inspecionadas por passo)")
-    ax1.set_ylabel("probabilidade de proteger o Recife")
+        ax.set_xlabel("esforço E (células/passo)")
+    ax1.set_ylabel("prob. de proteger o Recife")
     ax2.set_ylabel("ocupação final da costa")
     ax1.set_ylim(-0.05, 1.05)
-    ax1.legend(fontsize=8)
-    fig.suptitle("Uniforme × faixa de contenção (p = 0,3, τ = 3)", fontsize=10)
+    ax1.legend(fontsize=10)
     fig.tight_layout()
     fig.savefig(saida / "F3_estrategias.png", dpi=300)
     plt.close(fig)
@@ -162,7 +159,7 @@ def figura_frente_tempo(info: dict, entrada: Path, saida: Path) -> None:
     ax.axhline(xr, color=PALETA["recife"], ls="--", lw=1, label=f"Recife (x = {xr})")
     ax.set_xlabel("passo t")
     ax.set_ylabel("frente (coluna mais avançada)")
-    ax.legend(fontsize=8)
+    ax.legend()
     fig.tight_layout()
     fig.savefig(saida / "F4_frente_tempo.png", dpi=300)
     plt.close(fig)

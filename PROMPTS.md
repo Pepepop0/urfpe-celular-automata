@@ -28,7 +28,7 @@ Os prompts usados no projeto, em ordem e transcritos sem edição.
 
 ## 5. 05/12/2026: PRD
 
-> Ótima pesquisa. Agora escreva o PRD do projeto em artigos/PRD.md, para eu aprovar antes de qualquer código. Ele deve ter:
+> Ótima pesquisa Agora escreva o PRD do projeto em artigos/PRD.md, para eu aprovar antes de qualquer código. Ele deve ter:
 >
 > • o problema e por que ele é relevante (o professor pede que o artigo explique por que o código é relevante e para que serve);
 > • as perguntas que o modelo vai responder. Quero focar em duas: quanta captura é preciso para deter a invasão, e se, com o mesmo esforço total, vale mais espalhar a captura pela costa ou concentrá-la numa faixa de contenção;
@@ -47,7 +47,7 @@ Os prompts usados no projeto, em ordem e transcritos sem edição.
 > 3. Pode usar os parâmetros padrão e ajustar depois de um teste rápido.
 > 4. Repositório no GitHub: urfpe-celular-automata, público, na minha conta. Só publique quando eu mandar.
 >
-> ▶ 5. Mantenha o PROMPTS.md com os meus prompts, mas sem nenhuma menção a IA no artigo nem no código.
+> 5. Mantenha o PROMPTS.md com os meus prompts, mas sem nenhuma menção a IA no artigo nem no código.
 >
 > Agora escreva a tech spec em artigos/SPEC.md, para eu aprovar Quero a regra de transição exata, a ordem do passo, as estruturas de dados, a assinatura das funções de cada arquivo, o formato dos CSVs,   o critério para estimar c* e cada verificação com o resultado esperado. Não escreva o código ainda.
 
@@ -82,3 +82,10 @@ Os prompts usados no projeto, em ordem e transcritos sem edição.
 > • em "Disponibilidade de dados e código", coloque o link https://github.com/Pepepop0/urfpe-celular-automata (ainda não publique).
 >
 > Atualize também o README da raiz com a explicação do projeto e os comandos para rodar. Depois me mande o caminho do PDF, o número de páginas e um resumo do que ficou em cada seção. Faça um commit desta etapa.
+
+## 10. 05/12/2026: revisão das figuras
+
+> 1. A Figura 1 está ilegível no PDF: os rótulos e as faixas ficam minúsculos. Refaça para ficar legível na largura da página, por exemplo só com os instantes t = 300 e t = 600, com as grades mais altas e letras maiores.
+> 2. Aumente as fontes de todas as figuras (eixos, ticks e legendas), para lerem bem em tamanho de impressão.
+> 3. Tire os títulos de dentro das figuras; o título fica só na legenda, como na Scientific Reports.
+> 4. Troque o texto de "Contribuições do autor" por: "P.H.A.A. concebeu o estudo, definiu as perguntas e o modelo, analisou os resultados, revisou o manuscrito e aprovou a versão final."

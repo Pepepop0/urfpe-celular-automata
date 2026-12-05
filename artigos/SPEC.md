@@ -300,7 +300,7 @@ Todos ficam em `codigos/resultados/`. Os CSVs usam UTF-8, vírgula como separado
 **`parametros.json`**: o conteúdo de `Parametros`, as grades, `SEMENTE_BASE`, as versões do Python, do NumPy e do Matplotlib, a data e hora e a duração de cada experimento.
 
 **Figuras** (`codigos/resultados/figuras/`):
-- `F1_instantaneos.png`: 3 estratégias × 4 instantes, com as classes em 3 cores e a coluna x_R marcada.
+- `F1_instantaneos.png`: 3 estratégias (linhas) × 2 instantes, t = 300 e t = 600 (colunas), com as classes em 3 cores e a coluna x_R marcada. Todas as figuras têm 8 polegadas de largura e letras de 11 a 12 pt, para ficarem com cerca de 8 pt impressas a 15 cm. Não há título dentro das figuras: ele fica só na legenda do artigo.
 - `F2_captura_uniforme.png`: dois painéis lado a lado. À esquerda, a velocidade média ± dp em função de c; à direita, frac_contida em função de c. Uma curva por (p, τ), com c\* marcado. O formato lado a lado cabe na largura da página do artigo.
 - `F3_estrategias.png`: dois painéis. prob_protecao em função de E e ocupacao_final_media em função de E, com o eixo de E em escala log. As curvas são a uniforme e as faixas B = 5, 20 e 80, com p = 0,3 e τ = 3. As outras combinações vão para um painel pequeno ou para o texto, caso o resultado mude.
 - `F4_frente_tempo.png`: frente(t) média ± dp nas três estratégias de E0.
