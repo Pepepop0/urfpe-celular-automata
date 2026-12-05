@@ -68,3 +68,17 @@ Os prompts usados no projeto, em ordem e transcritos sem edição.
 > Antes de rodar os experimentos, enxugue o código. Quero  mais perto da meta do PRD, sem coisa a mais, corte duplicações e opções que nenhum experimento usa, e simplifique a gravação dos CSVs e as figuras. Não mude a regra, as medidas nem o formato dos resultados. Se o HTML embutido for o que mais pesa, pode deixá-lo num template simples dentro do visualizar.py, mas sem perder o play/pause e o controle deslizante. Depois de enxugar, rode de novo as 10 verificações e o teste rápido, para confirmar que os números não mudaram.
 >
 > Então rode os experimentos, gere as figuras finais e o HTML, e me traga um relatório com os números de P1 P2 e o novo tamanho do código. Atualize o PROMPTS.md e faça um commit desta etapa. Ainda não escreva o artigo.
+
+## 9. 05/12/2026: E1 com 10.000 passos, artigo e README
+
+> Ótimo. Sim, rode de novo o E1 com 10.000 passos para a checagem de qualidade passar, e atualize as figuras e os números.
+>
+> Agora escreva o artigo, seguindo a SPEC §9: em português, no formato Scientific Reports, com a formatação do meu RecPat, em Word e PDF pelo LibreOffice, com no máximo 6 páginas contadas no PDF. Pontos importantes:
+>
+> • explique logo na Introdução por que o código é relevante e para que serve (o professor cobra isso);
+> • todo número do texto tem de vir dos CSVs ou do referencias.md;
+> • deixe claro que o modelo é qualitativo, sem previsão para o litoral real;
+> • não mencione IA;
+> • em "Disponibilidade de dados e código", coloque o link https://github.com/Pepepop0/urfpe-celular-automata (ainda não publique).
+>
+> Atualize também o README da raiz com a explicação do projeto e os comandos para rodar. Depois me mande o caminho do PDF, o número de páginas e um resumo do que ficou em cada seção. Faça um commit desta etapa.

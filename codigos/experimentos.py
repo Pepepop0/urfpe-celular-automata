@@ -35,7 +35,7 @@ def configuracao(rapido: bool) -> dict:
     if rapido:
         return dict(R=4, grade_c=[round(0.1 * i, 1) for i in range(11)], grade_e=[25, 200],
                     T=300, T_e1=300, saida=PASTA / "resultados_rapido")
-    return dict(R=20, grade_c=GRADE_C, grade_e=GRADE_E, T=1000, T_e1=2000,
+    return dict(R=20, grade_c=GRADE_C, grade_e=GRADE_E, T=1000, T_e1=10000,
                 saida=PASTA / "resultados")
 
 

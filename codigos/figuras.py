@@ -90,7 +90,7 @@ def figura_instantaneos(info: dict, entrada: Path, saida: Path) -> None:
 def figura_captura_uniforme(info: dict, entrada: Path, saida: Path) -> None:
     """F2: velocidade da frente e fração de réplicas contidas em função de c."""
     res, est = ler(entrada / "e1_resumo.csv"), ler(entrada / "e1_c_estrela.csv")
-    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 7), sharex=True)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4), sharex=True)
     for k, (p, tau) in enumerate(info["combinacoes"]):
         sel = (num(res["p"]) == p) & (num(res["tau"]) == tau)
         c = num(res["c"])[sel]
@@ -106,9 +106,10 @@ def figura_captura_uniforme(info: dict, entrada: Path, saida: Path) -> None:
     ax2.axhline(0.5, color="0.5", lw=0.8, ls="--")
     ax1.set_ylabel("velocidade média (colunas/passo)")
     ax2.set_ylabel("fração de réplicas contidas")
-    ax2.set_xlabel("probabilidade de captura por célula, c")
+    for ax in (ax1, ax2):
+        ax.set_xlabel("probabilidade de captura por célula, c")
     ax1.legend(fontsize=8)
-    ax1.set_title("Captura uniforme: velocidade e contenção (★ = c*)", fontsize=10)
+    fig.suptitle("Captura uniforme: velocidade e contenção (★ = c*)", fontsize=10)
     fig.tight_layout()
     fig.savefig(saida / "F2_captura_uniforme.png", dpi=300)
     plt.close(fig)

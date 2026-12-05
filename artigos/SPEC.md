@@ -244,7 +244,7 @@ O valor de c\* não é comparado numericamente com o limiar teórico do processo
 Em E2, a faixa com B = 5 vale para E ≤ 50, com B = 20 para E ≤ 200 e com B = 80 para E ≤ 800. Acima de 800 só roda a captura uniforme. Ela vai de c = 0,005 a 0,8. No total são 100 pontos de E2 e 164 de E1.
 
 **Ajustes aprovados depois do teste rápido (05/12/2026):**
-- E1 usa T = 2000. A regra da §6.2 foi acionada: logo abaixo de c\*, 100% das réplicas ficaram indefinidas com T = 1000.
+- E1 usa T = 10.000. A regra da §6.2 foi acionada: logo abaixo de c\*, 100% das réplicas ficaram indefinidas com T = 1000 e até 62% com T = 2000. Com T = 10.000, no máximo 2,5% ficam indefinidas e c\* não muda.
 - `GRADE_E` ganhou 600, 1200 e 1600, para a curva da captura uniforme alcançar c\* em todas as combinações.
 
 ## 7. Formato dos arquivos de resultado
@@ -301,7 +301,7 @@ Todos ficam em `codigos/resultados/`. Os CSVs usam UTF-8, vírgula como separado
 
 **Figuras** (`codigos/resultados/figuras/`):
 - `F1_instantaneos.png`: 3 estratégias × 4 instantes, com as classes em 3 cores e a coluna x_R marcada.
-- `F2_captura_uniforme.png`: dois painéis. Em cima, a velocidade média ± dp em função de c; embaixo, frac_contida em função de c. Uma curva por (p, τ), com c\* marcado.
+- `F2_captura_uniforme.png`: dois painéis lado a lado. À esquerda, a velocidade média ± dp em função de c; à direita, frac_contida em função de c. Uma curva por (p, τ), com c\* marcado. O formato lado a lado cabe na largura da página do artigo.
 - `F3_estrategias.png`: dois painéis. prob_protecao em função de E e ocupacao_final_media em função de E, com o eixo de E em escala log. As curvas são a uniforme e as faixas B = 5, 20 e 80, com p = 0,3 e τ = 3. As outras combinações vão para um painel pequeno ou para o texto, caso o resultado mude.
 - `F4_frente_tempo.png`: frente(t) média ± dp nas três estratégias de E0.
 
@@ -341,7 +341,7 @@ Todas rodam com `python codigos/verificacoes.py` em menos de 30 s. Salvo indica�
   2. Resultados, com subtítulos para P1 e P2;
   3. Discussão, sem subtítulos e com as limitações;
   4. Métodos: o modelo da seção 3, as estratégias, as medidas e a reprodutibilidade.
-- Depois das seções vêm "Disponibilidade de dados e código" (com o link do GitHub), "Contribuições do autor", "Conflito de interesses" e "Referências".
+- Depois das seções vêm "Disponibilidade de dados e código" (com o link do GitHub), "Contribuições do autor" e "Conflito de interesses", em parágrafos com título em negrito na mesma linha, e por fim "Referências".
 - As referências seguem o estilo Nature: numéricas, entre colchetes e na ordem de citação. Com seis ou mais autores, entra só o primeiro, seguido de "et al.". A revista vai em itálico, o volume em negrito e o DOI fica no fim.
 - No máximo 4 figuras, sem notas de rodapé.
 - Nenhuma menção a IA.
@@ -358,11 +358,11 @@ Medidas extraídas do XML do arquivo em 05/12/2026. O arquivo serve só de model
 | "Resumo" | Times 26, negrito. O texto em Times 12, justificado, espaçamento de 1,15 e 6 pt depois. "Palavras-chave:" em negrito |
 | Título de seção (nível 1) | Times, negrito, 20 pt, numerado ("1 Introdução") |
 | Subtítulo (nível 2) | Times, negrito, 18 pt ("2.1 …") |
-| Corpo | Times New Roman 12, justificado, espaçamento de 1,15 e 12 pt antes e depois |
-| Figuras | PNG centralizado, com 15 cm de largura. Legenda logo abaixo: "Figura N." em negrito e o texto em Times 10, justificado |
-| Referências | Título de nível 1, sem número; entradas em Times 12, numeradas [1], [2], … |
+| Corpo | Times New Roman 12, justificado, espaçamento de 1,15, 0 pt antes e 6 pt depois. É o espaçamento do Resumo do RecPat; com o de 12 pt antes e depois o PDF chegava a 8 páginas |
+| Figuras | PNG centralizado, com 13 a 15 cm de largura. Legenda logo abaixo: "Figura N." em negrito e o texto em Times 10, justificado |
+| Referências | Título de nível 1, sem número; entradas em Times 10, espaçamento simples, numeradas [1], [2], … (Times 12 não cabia em 6 páginas) |
 
-A capa do RecPat ocupa uma página inteira por causa de vários parágrafos vazios. Aqui ela fica compacta, sem esses parágrafos, para caber no limite de 6 páginas. É a única diferença em relação ao modelo.
+A capa do RecPat ocupa uma página inteira por causa de vários parágrafos vazios. Aqui ela fica compacta, sem esses parágrafos, para caber no limite de 6 páginas. Essa diferença, o espaçamento do corpo e o tamanho das referências (tabela acima) são os únicos desvios em relação ao modelo.
 
 ### 9.3 Geração
 
